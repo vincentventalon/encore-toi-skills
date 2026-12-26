@@ -1,0 +1,36 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "encore-toi",
+  "description": "La skill Claude Code d'Encore toi ! (encoretoi.fr), la carte de fidélité des bars, restaurants et cafés : tes chiffres, tes clients, le comptoir (un passage, un solde, un bon), tes cartes et leurs cadeaux, tes avis. Dans Claude Code : /encore-toi:encore-toi.",
+  "owner": {
+    "name": "Vincent Ventalon"
+  },
+  "plugins": [
+    {
+      "name": "encore-toi",
+      "description": "Piloter la carte de fidélité de ton bar, ton restaurant ou ton café depuis Claude Code avec une seule skill, encore-toi : lire tes chiffres, retrouver un client et expliquer son solde, compter un passage, corriger un solde, prendre un cadeau, valider un bon, créer une carte, régler tes cartes et leurs cadeaux, lire tes avis. Rien n'est écrit sans ton oui, et rien n'est jamais envoyé à tes clients. La skill passe seulement par le serveur MCP d'Encore toi ! : aucune commande, aucun fichier écrit sur ta machine.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Vincent Ventalon"
+      },
+      "source": "./",
+      "category": "business",
+      "homepage": "https://github.com/vincentventalon/encore-toi-skills",
+      "license": "MIT",
+      "keywords": [
+        "encore-toi",
+        "loyalty-card",
+        "loyalty",
+        "restaurant",
+        "bar",
+        "cafe",
+        "customers",
+        "rewards",
+        "reviews"
+      ],
+      "skills": [
+        "./skills/"
+      ]
+    }
+  ]
+}

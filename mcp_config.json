@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "encore-toi": {
+      "serverUrl": "https://api.encoretoi.fr/mcp"
+    }
+  }
+}
