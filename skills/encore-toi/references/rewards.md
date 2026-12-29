@@ -20,7 +20,7 @@ Every customer who holds it sees a change: read it first (`programsListTool`, th
 
 A change that takes something away is announced 30 days before, by a rule notice: `references/messages.md`.
 
-`status` `closed` takes no new customer, and the cards already held still work. Prefer it to `deleteTool`. The main card cannot be closed: make another one main first.
+`status` `closed` takes no new customer, and the cards already held still work. Prefer it to `programDeleteTool`. The main card cannot be closed: make another one main first.
 
 ## 3. The rewards
 

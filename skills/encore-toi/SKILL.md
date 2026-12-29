@@ -34,13 +34,13 @@ This skill works only through the Encore toi ! MCP server (`https://api.encoreto
 
 ## Always
 
-- **One tool for one object**: with its id it changes it, without it creates it. What is not given stays.
+- **The name of a tool says what it does**: List and Get read, Create adds, Update changes, Delete erases. A Save tool does two: with an id it changes, without it creates (a till code: by its code). What is not given stays.
 - **Which venue group**: `ensemblesListTool` lists them. With several, ask which one and pass its slug as `ensemble`. Say "ensemble" in French, "venue group" in English, never "business".
 - **Which customer**: `customersListTool` with `q`. Several match: show names and card numbers, and ask. Never guess.
 - **Before a write**: read the current state, show what changes, from what to what, wait for the yes, call once, give the result.
 - **Before anything reaches customers**: a preview, the number of people, an explicit yes on both. See `references/messages.md`.
 - **After an error**: it says what to fix. After a timeout on a write, read again before you retry: a second call can count, give or send twice.
-- **What cannot be undone** (a message sent, a customer merged, anything deleted): say what is lost before the yes. The first call of `deleteTool` deletes nothing and tells you. `customerDeleteTool` and `customerMergeTool` act at the first call.
+- **What cannot be undone** (a message sent, a customer merged, anything deleted): say what is lost before the yes. A tool that takes `confirmed` does nothing at the first call and tells you: show it, wait for the yes, then call it again with `confirmed` true. `customerMergeTool` acts at the first call.
 - **Lists replace**: tags, back lines, questions, criteria, rates, days, the messages of a reminder, what a webhook receives, details of an event. Read the list first, and give back what stays.
 - **Units**: amounts are in cents. Times ending in Z are in UTC: show Paris time. Event times are already in the venue's time. A balance is in points, stamps, cents, sessions or meals: say which.
 - **Long lists**: `next_cursor`, passed as `cursor`, reads on. Say when a list is not complete.

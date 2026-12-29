@@ -87,10 +87,10 @@ jusqu'à ce que tu les éteignes aussi.
 
 ## Ce que le serveur d'Encore toi ! peut faire
 
-Le plugin déclare le serveur MCP d'Encore toi ! (`https://api.encoretoi.fr/mcp`). Ses 60 outils
+Le plugin déclare le serveur MCP d'Encore toi ! (`https://api.encoretoi.fr/mcp`). Ses 91 outils
 agissent sur ton vrai établissement et sur les vraies cartes de tes clients, avec les droits que
-l'écran d'accord t'affiche. Un outil s'occupe d'une chose de ton établissement (un événement, un client,
-un message) et de tous ses réglages. En clair :
+l'écran d'accord t'affiche. Chacun fait une seule chose : créer un événement, le changer, l'effacer.
+Ceux qui effacent disent d'abord ce qui serait perdu, et attendent ton oui. En clair :
 
 **Lire** (ne change rien) : tes ensembles, tes chiffres et tes analyses, tes clients, leur fiche, leur
 solde, leur historique et leurs bons, tes cartes, tes cadeaux, tes offres, tes événements, tes avis,

@@ -27,7 +27,7 @@ To bring them back: `references/messages.md`.
 ## 3. One customer, one sale
 
 - "Why this balance?": `customerHistoryTool`. List the entries with their date and amount, and show that they add up.
-- `salesListTool` gives the till sales, the cashback purchases or the passes. A venue without a connected till has no sale: say so.
+- `salesListTool` gives the till sales, `cashbackListTool` the cashback purchases, `passesListTool` the passes. A venue without a connected till has no sale: say so.
 - A receipt that was never counted: `saleUpdateTool` with `claim`, only on a card that counts visits.
 - A refund already made at the till: `refund`. It moves no money, but takes back what the sale earned.
 - No tool undoes either.

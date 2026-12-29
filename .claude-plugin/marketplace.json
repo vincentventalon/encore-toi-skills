@@ -9,7 +9,7 @@
     {
       "name": "encore-toi",
       "description": "Piloter la carte de fidélité de ton bar, ton restaurant ou ton café depuis Claude Code avec une seule skill, encore-toi : lire tes chiffres, servir un client au comptoir, régler tes cartes, tes cadeaux, tes offres et tes événements, écrire à tes clients après un aperçu, lire tes avis, tenir tes formulaires, ton équipe et tes caisses. Rien n'est écrit ni envoyé sans ton oui. La skill passe seulement par le serveur MCP d'Encore toi ! : aucune commande, aucun fichier écrit sur ta machine.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "author": {
         "name": "Vincent Ventalon"
       },
