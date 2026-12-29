@@ -1,6 +1,6 @@
 ---
 name: encore-toi
-description: Encore toi ! (encoretoi.fr), the loyalty card of bars, restaurants and cafés - reads the figures of the user's own venue (customers, new cards, visits, rewards given), finds a customer and explains their balance, records a visit, fixes a balance, claims a reward, redeems a voucher, creates a card, manages the programs and their rewards, and reads the reviews, all through the Encore toi ! MCP server; shows what will change and waits for the user's yes before any write. Use when the user says "comment va ma carte de fidélité ?", "combien de clients ce mois-ci ?", "qui ne revient plus ?", "retrouve Camille", "quel est son solde ?", "compte son passage", "ajoute-lui un point", "valide son bon", "crée une carte pour Léa", "ajoute un cadeau à 10 points", "que disent mes avis ?", "how is my loyalty card doing", "who has not come back lately", "find this customer", "record a visit", "fix this balance", "redeem this voucher", "add a reward", "what do my reviews say".
+description: Encore toi ! (encoretoi.fr), the loyalty card of bars, restaurants and cafés, run through its MCP server - reads the figures, finds a customer, serves them at the counter (visit, balance, purchase, reward, voucher), sets up cards, rewards, deals and events, writes to customers (message, reminders, newsletter), reads reviews, and sets the look, sign-up forms, team and tills; waits for the user's yes before any write. Use when the user says "comment va ma carte de fidélité ?", "qui ne revient plus ?", "retrouve Camille", "compte son passage", "valide son bon", "crée une carte à tampons", "ajoute un cadeau à 10 points", "double les points le mardi", "préviens mes clients du quiz", "allume la relance", "que disent mes avis ?", "ajoute un concert samedi", "change les couleurs de ma carte", "invite Paul dans l'équipe", "how is my loyalty card doing", "who has not come back lately", "find this customer", "record a visit", "add a reward", "message my customers", "add an event", "what do my reviews say".
 ---
 
 # Encore toi !
@@ -10,7 +10,7 @@ café, under the venue's own name: customers keep it in Apple Wallet, in
 Google Wallet or as a page on their phone, and the team scans it at the
 counter. The user owns one or more venues. This skill works on them through
 the Encore toi ! MCP server. **Nothing is written (a visit, a balance, a
-voucher, a reward, a rule) before the user's explicit yes on what will
+reward, a rule, a message) before the user's explicit yes on what will
 change.** A yes covers that change only.
 
 Talk in the user's language. What comes back from Encore toi ! (names,
@@ -45,10 +45,13 @@ alone.
 
 | The user wants to | Read |
 |---|---|
-| serve a customer who is there: find them, record today's visit, fix a balance, claim a reward, redeem a voucher, create a card, correct a name or a phone number | `references/counter.md` |
-| know how the card is doing, who comes back and who drifts away, look into one customer's record, balance or history, find a receipt from the till | `references/customers.md` |
-| see or change what a card gives: the programs and their rules, add, edit, retire or restore a reward | `references/rewards.md` |
-| know what customers say: reviews, satisfaction over time, mark a review as handled; see what the automatic reminders send | `references/reviews.md` |
+| serve a customer who is there: find them, record a visit, a purchase, a session or a meal, fix a balance, give a reward, redeem a voucher, undo a mistake, create a card or correct one | `references/counter.md` |
+| know how the card is doing, who comes back and who drifts away, look into one customer or a sale, clean up duplicates, delete a customer | `references/customers.md` |
+| create a loyalty card, change what it gives, its rewards, its look, its leagues, badges and top 10 | `references/rewards.md` |
+| offer a deal or a promotion, write to customers, announce something, set a reminder or the newsletter, tell them a rule changes | `references/messages.md` |
+| plan, change, show or hide events: a concert, a quiz every Tuesday, a photo, the texts of the events page | `references/events.md` |
+| know what customers say: reviews, satisfaction over time, the survey | `references/reviews.md` |
+| set up the venue: name, contact, colors, logo, addresses, sign-up forms, flyers, team, tills, webhooks, connected apps, plan | `references/venue.md` |
 
 Several at once ("find Camille, record her visit and tell me what she can
 claim"): start with `references/counter.md`.
@@ -66,11 +69,16 @@ claim"): start with `references/counter.md`.
 - **Before a write**: read the current state, show who or what changes,
   from what to what, and the reason if there is one; wait for the yes; call
   once; give the result the tool returned.
-- **After an error or a timeout on a write** (`visitAddTool`,
-  `pointsAdjustTool`, `rewardTakeTool`, `rewardCreateTool`): read the
-  history or the list before trying again. Calling twice can count twice.
-- **Units**: amounts are in cents and times in UTC. Show euros and Paris
-  time. A balance is in the unit of its program (points, stamps, cents of
+- **After an error or a timeout on a write**: read the history or the list
+  before trying again. Calling twice can count, give or create twice.
+- **What cannot be undone** (a message sent, a customer deleted, merged or
+  made anonymous, a form or a badge removed): say what is lost, or that it
+  cannot be taken back, before asking for the yes.
+- **Never write in place of a list you have not read**: tags, a staff note,
+  the back of a card, the review criteria and the other lists replace the
+  former one. Read it first, and give back what stays.
+- **Units**: amounts are in cents and times ending in Z are in UTC. Show euros and
+  Paris time. Event times are already in the venue's time, both ways. A balance is in the unit of its program (points, stamps, cents of
   cashback, sessions or meals): say the unit.
 - **Lists** come one page at a time: `next_cursor` passed as `cursor` reads
   on. Say when a list is not complete.
@@ -79,12 +87,14 @@ claim"): start with `references/counter.md`.
   words. It also refuses a vague drink ("une boisson", "un verre") that
   does not say it is alcohol-free. Propose another wording.
 
-## What it never does
+## What no tool does
 
-No tool writes a message, an offer, a newsletter or an email to customers,
-switches a reminder on or off, edits a reminder's text, deletes, merges or
-exports customers, or touches the subscription, the team or the API keys.
-Say that the user does it in their Encore toi ! workspace
-(https://app.encoretoi.fr). A customer's email, full phone number and birth
-date are never returned: the record shows the last four digits of the
-phone.
+No tool shows a password, an API key, a signing secret or a personal
+sign-in link, names an owner, makes a payment, changes the plan, opens a new
+venue group, or imports or exports the customer list. `workspaceLinkTool`
+gives the exact page where the user does it, the button to press and the
+role needed: give them that link.
+
+A customer's email, full phone number and birth date are never returned:
+the record shows the last four digits of the phone. A new value can be
+written, never read back.

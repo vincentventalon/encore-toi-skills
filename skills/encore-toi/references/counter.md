@@ -1,97 +1,128 @@
-# At the counter: visit, balance, reward, voucher, card
+# At the counter
 
-What the team does when a customer is there. Every step here but the first
-writes on a real customer's card: **show what will change and wait for the
-user's yes, each time.**
+What the team does when a customer is there. Every step here but the
+readings writes on a real customer's card: **show what will change and wait
+for the user's yes, each time.**
 
 ## 1. Find the customer
 
 `customersListTool` with `q`: part of the name, the loyalty card number, or
 the full phone number. It gives one line per customer (loyalty number, name,
 balance, visits, segment) with its `id` (`crd_…`), which the other tools
-take as `customer_id`. Several matches: show them and ask. No match: say so, and offer to
-create the card (step 6) if the user wants.
+take as `customer_id`. Several matches: show them and ask. No match: say so,
+and offer to create the card (step 8).
 
-`customerGetTool` gives the record (program, balance, visits, tags, staff
-note, consents) and the `program_id` of the card: when the venue group has
-several programs, pass it to `visitAddTool`, `pointsAdjustTool` and
-`rewardTakeTool` (the other tools do not take it).
+One person can hold several cards of the venue group: each is a customer of
+its own, with its own `customer_id`. Take the right one; `program_id` is then
+not needed.
 
-## 2. Record today's visit
+`customerCounterTool` says what the counter shows right now: whether today's
+visit is counted, what a visit would earn, the welcome gift, the deals of the
+day, the birthday gift. `customerBalanceTool` gives the balance and the
+rewards they can claim.
 
-`visitAddTool` with the `customer_id`. The card earns what the program
-gives, plus the bonuses of the day.
+## 2. Record what they do today
 
-- It is for today only, when the customer is there or has just left: a
-  past day is fixed with step 3.
-- A card that counts visits takes one visit per day. On a card that counts
-  the money spent, a second purchase the same day is accepted and adds its
-  points to the same visit (only the same amount within three minutes is
-  refused): read the history before recording again.
-- Cashback, pass and company cards cannot record a visit here: the tool
-  refuses, and it is done at the counter.
-- A card that counts the money spent (`spend_points`) needs `amount_cents`:
-  the purchase in cents, alcohol excluded. Ask the amount if the user did
-  not give it. A card that counts visits ignores it.
-- The card on the customer's phone updates; a customer who agreed to it may
-  be notified of a new league. No tool undoes a visit: say so in the plan.
+The type of the card says which tool (`programsListTool`); the others are
+refused.
 
-Plan to show: the customer (name and loyalty number), "today's visit", the
-amount if there is one. After the yes, give the new balance.
+| Card | Tool |
+|---|---|
+| stamps or points per visit (`visit_points`) | `visitAddTool`: one visit a day |
+| points per euro (`spend_points`) | `visitAddTool` with `amount_cents`, the purchase in cents, alcohol excluded |
+| cashback | `cashbackPurchaseAddTool` with `amount_cents`; `spend_cents` when the purse covers part of it. `cashbackSpendTool` only takes from the purse |
+| pass (prepaid sessions) | `sessionAddTool`: one session a day |
+| discount or company card (`company`) | `mealAddTool`: one meal a day |
+
+It is for today only, when the customer is there or has just left: a past
+day is fixed with step 3. Ask for the amount when the card needs it and the
+user did not give it. `force: true` records a second purchase, session or meal,
+only after the user confirms it; there is no second visit the same day on a
+card that counts visits.
+
+Also given at the counter: `welcomeRedeemTool` (the welcome gift, once),
+`offerRedeemTool` (a deal of the day), `birthdayGiveTool` (the birthday gift).
+Call them when the thing is handed over.
+
+Plan to show: the customer (name and loyalty number), what is recorded, the
+amount if there is one. After the yes, give the new balance. The card on
+their phone updates; a customer who agreed to it may be notified of a new
+league.
 
 ## 3. Fix a balance
 
 `pointsAdjustTool` with the `customer_id`, `delta` and `reason`.
 
 - `delta` is in the unit of the program (points, stamps, cents for
-  cashback), at most 1000 in points; negative takes away.
+  cashback, sessions); negative takes away.
 - `reason` is read by the customer in their history: write it for them
   ("Forgotten at the counter"), never about alcohol.
-- It is for a mistake or something forgotten. Today's visit is step 2.
+- One free session on a pass: `sessionGiveTool`, with a reason.
 
-Plan to show: the customer, the balance now (`customerBalanceTool`), the
-delta, the balance after, the reason. A wrong adjustment is corrected by
-the opposite one: both lines stay in the history, and a voucher it
-unlocked or a level it reached stays.
+Plan to show: the customer, the balance now, the delta, the balance after,
+the reason. A wrong adjustment is corrected by the opposite one: both lines
+stay in the history.
 
-## 4. Claim a reward
+## 4. Undo a mistake
 
-`customerBalanceTool` gives the balance, the rewards the customer can claim
-now (`available_rewards`) and the next one. The customer chooses, then
-`rewardTakeTool` with the `customer_id`, the `reward_id` and `cost`, the
-cost you showed: if it changed since, nothing is claimed. The cost leaves
-the balance and a voucher is created, with its code.
+Within ten minutes. `customerLastActionTool` returns the last thing done on
+the card: show it, then `customerLastActionUndoTool` with the `kind` and the
+`id` it gave. A visit, a meal, a session, points, a reward: all go through
+it. A voucher given for nothing never shows there: `voucherCancelTool` takes it
+back, and refuses one the customer claimed on their own.
+`voucherRedeemCancelTool` makes a voucher used by mistake usable again,
+`cashbackCancelTool` cancels a purchase. Later than that, step 3, which cannot
+fix a meal, nor a pass that is unlimited or not running.
 
-Claiming a reward, like redeeming a voucher, needs a complete profile
-(email and birth date) and a confirmed email: without them the tool
-refuses, and the customer does both on their card. A program that unlocks
-its rewards by itself has nothing to claim: the voucher is already there
-(step 5). A reward can have its own weekdays:
-it is claimed any day, but collected only on those days (step 5).
+## 5. Claim a reward, or give one
 
-## 5. Redeem a voucher
+- **With their balance**: `rewardTakeTool` with the `customer_id`, the
+  `reward_id` and `cost`, the cost you showed: if it changed since, nothing
+  is claimed. It needs a complete profile (email and birth date) and a
+  confirmed email. A program that unlocks its rewards by itself has nothing
+  to claim: the voucher is already there.
+- **For free**, a gesture or an apology: `voucherGiveTool`, on a stamp or point
+  card. Their balance does not move and no message is sent. On a pass,
+  `sessionGiveTool`; on cashback, `pointsAdjustTool`.
+- **For free, to a group**: `voucherGroupPreviewTool`, show the reward and the
+  number of people, wait for the yes, then `voucherGroupGiveTool` with that
+  number as `recipients`. A second call gives a second voucher.
+
+## 6. Redeem a voucher
 
 `voucherRedeemTool` with `voucher`: the six-character code the customer
-shows, or the voucher id (`vch_…`) from `vouchersListTool`, which lists a
-customer's vouchers with their status (pending, used, returned, cancelled,
-expired)
-and weekdays. Once redeemed, the voucher no longer works: call it when the
+shows, or the voucher id (`vch_…`) from `vouchersListTool`. Call it when the
 reward is handed over, not before. Outside its weekdays it is refused and
 stays pending: say which days it works.
 
-## 6. Create a card
+## 7. A pass, a company card
 
-`customerCreateTool` with `first_name` and `phone` (as written; without a
-country code it is read as French), `last_name` if given, `program_id` when
-the venue group has several open programs. Nothing is sent to the customer:
-the team hands the card over. Look for the customer first (step 1): the
-same person should not get two cards. Their email and birth date are added
-later by the customer, on the card.
+- `passFormulasListTool`, then `passCreateTool`: the pass waits. Once the user
+  says it was paid at the till, `passActivateTool`. `passesListTool` with
+  `status: pending` lists the ones that wait. `customerPassTool` says
+  where the customer is; `passExtendTool` moves the end date later;
+  `passCancelTool` withdraws a pass.
+- `companyCardGetTool` says whether the benefit applies now;
+  `companyCardRemoveTool` and `companyCardRestoreTool` stop a card and put it
+  back.
 
-## 7. Correct a name or a phone number
+## 8. Create a card
+
+`customerCreateTool` with `first_name` and an email or a phone number,
+`program_id` when the venue group has several open programs. For a discount or
+company card, `invitation` instead: the code from `companyInvitationGetTool`.
+With an email,
+the customer receives a message right away, to confirm it and open their
+card: say so in the plan. With a phone number only, nothing is sent and the
+team hands the card over. Look for the customer first (step 1).
+
+## 9. Correct a record
 
 `customerUpdateTool` with the `customer_id` and only the fields to change
-(`first_name`, `last_name`, `phone`): it overwrites them. Show the old and
-the new value (for the phone, only the last four digits of the old one are
-known). Email, birth date and consents are changed by the customer
-only, on their card.
+(names, email, phone, birth date, end of the card): it overwrites them. A
+new email must be confirmed again: `customerCardMailTool` sends the message
+that asks for it. It also sends the link of a lost card. `customerTagsUpdateTool`
+and `customerNoteUpdateTool` replace the tags and the staff note, which the
+customer can read: nothing sensitive. A consent is given by the customer
+only; `customerMessagesStopTool` withdraws it when they ask, and the venue
+cannot undo it.

@@ -9,7 +9,7 @@ This plugin lets your agent work on your own venue for you.
 
 | Component | What it does |
 |---|---|
-| `encore-toi` skill | One skill for everything, with one chapter per job. It reads how your card is doing and who drifts away, finds a customer and explains their balance, serves them at the counter (today's visit, a balance to fix, a reward to claim, a voucher to redeem, a new card), manages your programs and their rewards, and reads your reviews and what your automatic reminders send. |
+| `encore-toi` skill | One skill for everything, with one chapter per job: the counter, the figures and the customers, the cards and their rewards, deals and messages, events, reviews, and the venue itself (look, sign-up forms, team, tills). |
 | `encore-toi` MCP server | `https://api.encoretoi.fr/mcp`, the hosted Encore toi ! server. You sign in with your Encore toi ! account in the browser (OAuth) and tick the venue groups the connection may reach; no key to copy. |
 
 The skill writes nothing before your yes on what will change. The plugin has no script, no hook and
@@ -19,22 +19,28 @@ no rule; the Encore toi ! server is the only address it contacts.
 
 The tools act on your real venue and your real customers' cards, with the rights of your account.
 
-- **Read** (changes nothing): your venue groups, the dashboard over 7, 30 or 90 days, your customers
-  and one customer's record, balance, history and vouchers, your customer segments, your programs
-  and their rules, your rewards, your reviews and their statistics, your automatic reminders and
-  their texts, the sales sent by your till. A customer's email, full phone number and birth date
-  are never returned.
-- **Write on a customer's card**: create a card (first name and phone number; nothing is sent to
-  the customer), overwrite a name or a phone number, record today's visit (no tool undoes it), add
-  to or take from a loyalty balance with a reason the customer can read, claim a reward (the
-  balance is spent and a voucher is created), redeem a voucher (it no longer works). A visit or an
-  adjustment updates the card on the customer's phone and may notify a customer who agreed to it of
-  a new league.
-- **Change your settings**: a program's name and what it gives; add, edit, retire or restore a
-  reward, shown on the venue's public page. Mark a review as handled (no reply is sent).
-- **Never**: write a message, an offer or an email to your customers, switch a reminder on or off,
-  delete, merge or export customers, pay, or touch your subscription, your team or your API keys.
+- **Read** (changes nothing): your figures and reports, your customers and one customer's record,
+  balance, history and vouchers, your cards, rewards, deals, events, reviews, messages, reminders and
+  newsletter, your sign-up forms, team, tills and their sales. A customer's email, full phone number
+  and birth date are never returned; the sign-in email of your team members is shown to you.
+- **At the counter**: record a visit, a purchase, a session or a meal, adjust a balance with a reason
+  the customer can read, give a reward, redeem a voucher. The last action can be undone within ten
+  minutes. The card on the customer's phone updates, and may notify a customer who agreed to it of a
+  new league.
+- **Customers' records**: create a card (with an email, the customer gets one message to confirm it),
+  overwrite a record, merge two, anonymize or delete one. The last three are for good.
+- **Your venue**, seen by your customers: cards, rewards, deals, promotions, events, sign-up forms,
+  name, contact, colors, logo, review survey.
+- **Send to your customers**: a message, an announcement, a newsletter, a rule notice, and the
+  reminders you turn on. A preview gives the text and the number of people; the sending needs that
+  number and cannot be taken back. A reminder or the newsletter, once turned on, leaves by itself. Messages, announcements and newsletters only reach customers who
+  agreed to them; a rule notice and reminders about the card itself can reach every confirmed email.
+- **Access**: invite, change or remove a team member (never an owner), connect a till, add a webhook
+  (it sends customers' names, emails and phones to the address you give), cut an app or an API key.
+- **Never**: show a password, a key, a signing secret or a personal link, make a payment, change your
+  plan, or import or export the customer list.
 
 Each tool is described at [encoretoi.fr/docs/mcp/tools](https://encoretoi.fr/docs/mcp/tools).
 [Privacy policy](https://encoretoi.fr/confidentialite). Cut the access at any time in your Encore
-toi ! workspace: Paramètres, Agents IA et MCP, Applications reliées, Couper.
+toi ! workspace: Paramètres, Agents IA et MCP, Applications reliées, Couper. A webhook it added, a
+reminder or the newsletter it turned on keeps running until you turn it off.

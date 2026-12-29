@@ -11,13 +11,16 @@ son passage »). Elle lit le chapitre qui correspond à ta demande, pas plus.
 
 | Chapitre | Ce qu'il fait |
 |---|---|
-| Le comptoir | retrouve un client par son nom, son numéro de carte ou son téléphone, compte son passage du jour, corrige un solde avec une raison que le client peut lire, prend un cadeau, valide un bon, crée une carte, corrige un nom ou un numéro. |
-| Les chiffres et les clients | te dit comment va ta carte sur 7, 30 ou 90 jours, qui revient et qui ne revient plus, qui est à un passage d'un cadeau, et t'explique le solde d'un client ligne par ligne. Lecture seule. |
-| Les cartes et leurs cadeaux | te montre ce que donne chaque carte, change ce que rapporte un passage ou un euro, ajoute un cadeau, le modifie, le retire ou le remet. |
-| Les avis et les relances | te dit ce que tes clients écrivent, suit la satisfaction mois par mois, marque un avis comme traité, et te montre ce que tes relances automatiques envoient. |
+| Le comptoir | retrouve un client, compte son passage, son achat, sa séance ou son repas, corrige un solde avec une raison que le client peut lire, donne un cadeau, valide un bon, défait le dernier geste, crée une carte ou corrige une fiche. |
+| Les chiffres et les clients | te dit comment va ta carte, qui revient et qui ne revient plus, t'explique un solde ligne par ligne, retrouve une vente ; trie les doublons, anonymise ou efface un client. |
+| Les cartes et leurs cadeaux | crée une carte de fidélité, règle ce qu'elle donne, ses cadeaux, son dessin, ses ligues, ses badges et le top 10 du mois. |
+| Les offres et les messages | crée une offre ou une promotion, écrit à tes clients après un aperçu, règle et allume une relance ou la newsletter, prévient d'un changement de règle. |
+| Les événements | ajoute une soirée ou un rendez-vous régulier, le change, le montre ou le cache. |
+| Les avis | te dit ce que tes clients écrivent, suit la satisfaction mois par mois, marque un avis comme traité, règle l'enquête. |
+| Le lieu | règle le nom, le contact, les couleurs, le logo, les adresses, les formulaires, les flyers, l'équipe, les caisses et les webhooks. |
 
-Rien n'est écrit sans ton « oui » sur ce qui va changer. Et rien n'est jamais envoyé à tes clients :
-aucun outil n'écrit un message, une offre ou un mail.
+Rien n'est écrit ni envoyé sans ton « oui » sur ce qui va changer. Pour un message à tes clients, tu
+vois d'abord le texte et le nombre de personnes.
 
 ## Installer
 
@@ -79,55 +82,48 @@ lance aucune commande et n'écrit aucun fichier sur ta machine.
 [Politique de confidentialité](https://encoretoi.fr/confidentialite).
 
 Tu coupes l'accès quand tu veux, dans ton espace Encore toi ! : Paramètres → Agents IA et MCP →
-Applications reliées → Couper.
+Applications reliées → Couper. Un webhook ajouté, une relance ou la newsletter allumée continuent
+jusqu'à ce que tu les éteignes aussi.
 
 ## Ce que le serveur d'Encore toi ! peut faire
 
-Le plugin déclare le serveur MCP d'Encore toi ! (`https://api.encoretoi.fr/mcp`). Ses 28 outils
-agissent sur ton vrai établissement et sur les vraies cartes de tes clients, avec les droits de ton
-compte. Les voici tous, en clair.
+Le plugin déclare le serveur MCP d'Encore toi ! (`https://api.encoretoi.fr/mcp`). Ses 245 outils
+agissent sur ton vrai établissement et sur les vraies cartes de tes clients, avec les droits que
+l'écran d'accord t'affiche. Un outil fait une seule chose. En clair :
 
-**Lire** (ne change rien) : tes ensembles, ton tableau de bord, tes clients, la fiche d'un client,
-son solde, son historique et ses bons, tes segments de clients, tes cartes et leurs règles, tes
-cadeaux, tes avis et leurs statistiques, tes relances automatiques et leurs textes, les ventes
-envoyées par ta caisse (`ensemblesListTool`, `dashboardGetTool`, `customersListTool`,
-`customerGetTool`, `customerBalanceTool`, `customerHistoryTool`, `vouchersListTool`,
-`segmentsListTool`, `programsListTool`, `programGetTool`, `rewardsListTool`, `reviewsListTool`,
-`reviewGetTool`, `reviewsStatsTool`, `remindersListTool`, `reminderGetTool`, `salesListTool`).
+**Lire** (ne change rien) : tes ensembles, tes chiffres et tes analyses, tes clients, leur fiche, leur
+solde, leur historique et leurs bons, tes cartes, tes cadeaux, tes offres, tes événements, tes avis,
+tes messages, tes relances et ta newsletter, tes formulaires, ton équipe, tes caisses et leurs ventes.
 Le mail, le téléphone entier et la date de naissance d'un client ne sortent jamais : la fiche donne
-les quatre derniers chiffres du téléphone.
+les quatre derniers chiffres du téléphone. Le mail de connexion de ton équipe, lui, t'est montré.
 
-**Écrire sur la carte d'un client** :
+**Écrire sur la carte d'un client** : compter un passage, un achat, une séance ou un repas, corriger un
+solde, donner ou retirer un cadeau, valider un bon. Le dernier geste se défait pendant dix minutes. La
+carte se met à jour sur le téléphone du client, comme au comptoir ; un client qui l'a accepté peut être
+prévenu qu'il change de ligue.
 
-- créer une carte avec un prénom et un téléphone : rien n'est envoyé au client, l'équipe lui remet
-  sa carte (`customerCreateTool`) ;
-- corriger un prénom, un nom ou un téléphone : l'ancienne valeur est écrasée
-  (`customerUpdateTool`) ;
-- compter le passage du jour : aucun outil ne l'annule (`visitAddTool`) ;
-- ajouter au solde ou en retirer, avec une raison que le client lit dans son historique
-  (`pointsAdjustTool`) ;
-- prendre un cadeau : son coût quitte le solde et un bon est créé (`rewardTakeTool`) ;
-- valider un bon : le cadeau est remis, le bon ne marche plus (`voucherRedeemTool`).
+**Tenir tes clients** : créer une carte (avec un mail, le client en reçoit un pour le confirmer),
+corriger une fiche, fusionner deux fiches, anonymiser ou effacer un client. **Fusionner, anonymiser et
+effacer sont définitifs.**
 
-Un passage ou une correction met à jour la carte sur le téléphone du client, comme au comptoir ; un
-client qui l'a accepté peut être prévenu qu'il change de ligue.
+**Changer ton établissement** (vu par tes clients) : tes cartes, tes cadeaux, tes offres, tes
+promotions, tes événements, tes formulaires, ton nom, ton contact, tes couleurs, ton logo, l'enquête
+des avis.
 
-**Changer tes réglages** (vu par tous les clients de la carte) : le nom d'une carte et ce qu'elle
-donne, par passage, par euro, à l'inscription, pour un parrainage, et les jours où ses cadeaux se
-récupèrent (`programUpdateTool`) ; ajouter un cadeau, le modifier, le retirer ou le remettre
-(`rewardCreateTool`, `rewardUpdateTool`, `rewardStatusTool`).
+**Envoyer à tes clients** : un message, une annonce, un numéro de la newsletter, un avis de changement
+de règle, et les relances que tu allumes. Un premier outil montre le texte et le nombre de personnes, un
+second envoie, seulement avec ce nombre. Une relance ou la newsletter, une fois allumée, part ensuite
+toute seule. **Ce qui est parti ne se reprend pas.** Messages, annonces et
+newsletter ne vont qu'aux clients qui l'ont accepté ; un avis de changement de règle et les relances sur
+la carte elle-même peuvent aller à tous les mails confirmés.
 
-**Tes avis** : marquer un avis comme traité ; aucune réponse n'est envoyée au client
-(`reviewHandleTool`).
+**Changer les accès** : inviter un serveur ou un responsable par mail, changer son rôle, le retirer ;
+relier une caisse ; ajouter un webhook, qui envoie les noms, mails et téléphones de tes clients à
+l'adresse que tu donnes ; couper une application ou une clé d'API.
 
-**Envoyer à tes clients** : aucun outil n'écrit un message, une offre, une newsletter ou un mail,
-ni n'allume ou n'éteint une relance. Ça se décide dans ton espace Encore toi !.
-
-**Supprimer** : aucun outil ne supprime, ne fusionne ni n'exporte tes clients, et aucun ne supprime
-un cadeau (il se retire, et se remet).
-
-**Payer et changer les accès** : aucun outil ne paie, ne touche ton abonnement, ton équipe ou tes
-clés d'API.
+**Ce qu'aucun outil ne fait** : montrer un mot de passe, une clé, un secret ou un lien personnel,
+nommer un patron, payer, changer d'offre, importer ou exporter le fichier de tes clients. L'agent te
+donne la page de ton espace où tu le fais toi-même.
 
 **Ce qui attend ton « oui »** : toute écriture. Le serveur demande à l'agent de montrer ce qui va
 changer (qui, quoi, combien) et d'attendre ton accord avant d'appeler un outil qui écrit.

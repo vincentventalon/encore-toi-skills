@@ -1,9 +1,9 @@
-# Reviews and reminders
+# The reviews
 
-What customers say after a visit, and what the venue sends by itself. One
-write only: marking a review as handled.
+What customers say after a visit, on their card. These are not the Google
+reviews of the venue.
 
-## 1. Read the reviews
+## 1. Read
 
 - `reviewsListTool`: the reviews, newest first (rating, start of the
   comment, status). What is left to handle is in two statuses:
@@ -21,29 +21,27 @@ it says. For "what do my reviews say": the figures first, then what comes
 back most often, with one or two quotes. For what is left to do: read the
 `to_handle` and the `reopened` lists, and name the oldest waiting.
 
-These are the reviews left on the card, not the Google reviews of the
-venue.
-
-## 2. Mark a review as handled
+## 2. Handle
 
 `reviewHandleTool` with the `review_id`, when the user says they dealt with
-it. The review leaves the waiting list. No reply is sent to the customer
-and nothing is published; no tool reopens it. Show which review (date,
-rating, start of the comment) and wait for the yes.
+it: the review leaves the waiting list. `reviewReopenTool` puts it back. Show
+which review (date, rating, start of the comment) and wait for the yes.
 
-No tool answers a customer, and no reply to a review is sent from Encore
-toi ! either: a user who wants to write back does it in person or by their
-own means.
+Nothing is sent to the customer. No tool answers one customer: a user who
+wants to write back does it by their own means. A gesture is possible: a
+voucher given to that customer (`references/counter.md`, step 5).
 
-## 3. Read the reminders
+## 3. Record a review given in person
 
-- `remindersListTool`: the automatic reminders (what triggers each one,
-  on or off, how many were sent, how many customers came back in 30
-  days). `enabled: on` or `off` narrows it.
-- `reminderGetTool` with the `reminder_id`: one reminder and its messages,
-  as customers receive them.
+`reviewCreateTool`, about the customer's last visit, within 7 days. Only with
+the rating and the words the customer really gave: never make one up, never
+round it up. Rated 3 or less, it emails the managers at once; it may also add
+to the customer's balance. Say so in the plan.
 
-Read only. Switching a reminder on or off and editing its text are done by
-the user in their Encore toi ! workspace: a reminder writes to real
-customers, and that decision is theirs. You may review a text and propose
-another wording for them to paste.
+## 4. The survey
+
+`reviewSettingsGetTool`, then `reviewSettingsUpdateTool`: the criteria customers
+rate (the list replaces the former one), what a review earns, the Google
+page shown after it to everyone, whatever the rating. `reviewSurveySwitchTool`
+turns the survey on or off on the cards; it writes to nobody. The message
+that asks for a review is the `review` reminder, in `references/messages.md`.
