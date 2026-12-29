@@ -15,7 +15,7 @@ son passage »). Elle lit le chapitre qui correspond à ta demande, pas plus.
 | Les chiffres et les clients | te dit comment va ta carte, qui revient et qui ne revient plus, t'explique un solde ligne par ligne, retrouve une vente ; trie les doublons, anonymise ou efface un client. |
 | Les cartes et leurs cadeaux | crée une carte de fidélité, règle ce qu'elle donne, ses cadeaux, son dessin, ses ligues, ses badges et le top 10 du mois. |
 | Les offres et les messages | crée une offre ou une promotion, écrit à tes clients après un aperçu, règle et allume une relance ou la newsletter, prévient d'un changement de règle. |
-| Les événements | ajoute une soirée ou un rendez-vous régulier, le change, le montre ou le cache. |
+| Les événements | ajoute une soirée ou un rendez-vous régulier, avec sa photo, le change, le montre, le cache ou l'efface. |
 | Les avis | te dit ce que tes clients écrivent, suit la satisfaction mois par mois, marque un avis comme traité, règle l'enquête. |
 | Le lieu | règle le nom, le contact, les couleurs, le logo, les adresses, les formulaires, les flyers, l'équipe, les caisses et les webhooks. |
 
@@ -87,9 +87,10 @@ jusqu'à ce que tu les éteignes aussi.
 
 ## Ce que le serveur d'Encore toi ! peut faire
 
-Le plugin déclare le serveur MCP d'Encore toi ! (`https://api.encoretoi.fr/mcp`). Ses 245 outils
+Le plugin déclare le serveur MCP d'Encore toi ! (`https://api.encoretoi.fr/mcp`). Ses 60 outils
 agissent sur ton vrai établissement et sur les vraies cartes de tes clients, avec les droits que
-l'écran d'accord t'affiche. Un outil fait une seule chose. En clair :
+l'écran d'accord t'affiche. Un outil s'occupe d'une chose de ton établissement (un événement, un client,
+un message) et de tous ses réglages. En clair :
 
 **Lire** (ne change rien) : tes ensembles, tes chiffres et tes analyses, tes clients, leur fiche, leur
 solde, leur historique et leurs bons, tes cartes, tes cadeaux, tes offres, tes événements, tes avis,
@@ -124,6 +125,9 @@ l'adresse que tu donnes ; couper une application ou une clé d'API.
 **Ce qu'aucun outil ne fait** : montrer un mot de passe, une clé, un secret ou un lien personnel,
 nommer un patron, payer, changer d'offre, importer ou exporter le fichier de tes clients. L'agent te
 donne la page de ton espace où tu le fais toi-même.
+
+**Ce qui s'efface** : le premier appel n'efface rien et dit ce qui serait perdu, le second efface après ton
+accord.
 
 **Ce qui attend ton « oui »** : toute écriture. Le serveur demande à l'agent de montrer ce qui va
 changer (qui, quoi, combien) et d'attendre ton accord avant d'appeler un outil qui écrit.

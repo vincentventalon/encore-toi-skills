@@ -1,93 +1,40 @@
 # The loyalty cards
 
-A program is one card of the venue group: what a visit or a euro earns, the
-rewards it gives, how it looks. Reading asks nothing. **A change is seen by
-every customer of the card: show the old and the new value and wait for the
-user's yes.** One tool changes one subject; give only the fields that change.
+A program is one card: what a visit or a euro earns, its rewards, its look.
+Every customer who holds it sees a change: read it first (`programsListTool`, then `programGetTool`), and show the old and the new value.
 
-## 1. Read
+## 1. Create a card
 
-- `programsListTool`: the cards (name, type, unit, open or closed, the rule in
-  one sentence, customers, visits and rewards over 30 days) and their
-  `program_id`.
-- `programGetTool`: one card and all its rules.
-- `rewardsListTool`: the rewards, grouped by card, lowest cost first (cost in
-  the unit of the card, active or retired, own weekdays if any).
-- `cardDesignGetTool`: the front and the back, as customers hold them.
+1. Agree on the kind, what it earns and its rewards.
+2. `programCreateTool`. It is open right away, next to the main one.
+3. `programUpdateTool` for its rules, `cardDesignUpdateTool` for its look.
+4. Say how customers get it. New customers take the main card: `main` makes it that one. Another card needs a sign-up form (`references/venue.md`), or its invitation link for a company.
 
-## 2. Create, close or delete a card
+## 2. Change the rules
 
-`programCreateTool` with `kind` (`stamp`, `point`, `cashback`, `prepaid`,
-`discount`, `coupon`, `membership`) and `name`. It is open right away, next to
-the main one, with the settings the workspace suggests: agree with the user
-on the kind, what it earns and its rewards first, then adjust it with the
-tools below.
+`programUpdateTool` changes them from now on. Some changes also hit the cards already held, so say it before the yes:
+- a shorter `validity_months` or `validity_days` wipes older balances and vouchers;
+- the reward modes `auto` and `auto_reset` turn balances already earned into vouchers at the next visit; `auto_reset` takes the whole balance;
+- `reward_weekdays` also applies to vouchers already claimed;
+- `expires_on` or `expires_after`, in `cardDesignUpdateTool`, stops the card, and `visit_limit` applies at once.
 
-- `programMainTool`: the card new customers take on the venue's page.
-- `programStatusTool`: `closed` takes no new customer; cards already held still
-  work. Prefer it to `programDeleteTool`, which only deletes a card nobody
-  ever took, and closes the others.
+A change that takes something away is announced 30 days before, by a rule notice: `references/messages.md`.
 
-## 3. Change what a card gives
+`status` `closed` takes no new customer, and the cards already held still work. Prefer it to `deleteTool`. The main card cannot be closed: make another one main first.
 
-| Subject | Tool |
-|---|---|
-| name | `programRenameTool` |
-| points or stamps per visit, points per euro | `programEarningUpdateTool` |
-| extra for signing up, for a weekday, for weeks in a row, for an event badge | `programBonusesUpdateTool` |
-| referral | `programReferralUpdateTool` |
-| birthday | `programBirthdayUpdateTool` |
-| days when rewards are collected | `programRewardDaysUpdateTool` |
-| how rewards are won: the customer spends the balance, or they unlock by themselves | `programRewardModeUpdateTool` |
-| how long a balance lasts | `programBalanceExpiryUpdateTool` |
-| cashback: the share, the most a purse holds, the word for the balance | `cashbackRulesUpdateTool`, `programUnitNameUpdateTool` |
-| pass: what is sold | `passFormulaCreateTool`, `passFormulaUpdateTool`, `passFormulaStatusTool` |
-| pass: what happens at zero, one visit in so many given | `passRulesUpdateTool` |
-| discount or company card: the benefit, its days | `programBenefitUpdateTool` |
-| end of the card, number of visits it counts | `cardLimitsUpdateTool` |
+## 3. The rewards
 
-Most changes apply from now on: what customers already earned does not move.
-Three also hit the cards already held, so say it before the yes: a shorter
-balance expiry wipes the older balances and vouchers, `auto_reset` takes the
-whole balance at the next unlock, and an end date stops the card. A change
-that takes something away from customers is announced 30 days before: see
-"Tell customers a rule changes" in `references/messages.md`.
+- Before `rewardSaveTool`, look at the retired ones too: bring one back rather than create it twice.
+- Vouchers already claimed keep their name and cost, but follow the new `weekdays`.
+- No tool deletes a reward: retire it. Vouchers already claimed still work.
 
-A company card is taken by link: `companyInvitationGetTool` gives it, for the
-company only; `companyInvitationRenewTool` replaces it, and the old one stops
-working for good. `companyMealsTool` gives the company its total. Never tell
-it what one employee eats.
+## 4. Leagues, badges, top 10
 
-## 4. The rewards
+- Leagues: `programUpdateTool`. A lower threshold moves people up at once. A higher one moves nobody down.
+- Badges: `settingsUpdateTool`, `event_badges`. Customers win one by visiting on the day of an event that carries it.
+- Top 10: `dashboardGetTool` with view `leaderboard`, with a page to show on a screen. Its prizes: `settingsUpdateTool`.
 
-- **Add**: `rewardCreateTool` with `title` (as customers read it, never
-  alcohol), `cost` in the unit of the card, `program_id` when there are
-  several, `discount_cents` if it takes an amount off the bill, `weekdays` if
-  it has its own days. Look at `rewardsListTool` first, then again with
-  `status: retired`: a reward that exists is edited or restored, not created
-  twice.
-- **Edit**: `rewardUpdateTool`. Vouchers already claimed keep their name and
-  cost, but follow the new weekdays: say it when the days change.
-- **Retire or restore**: `rewardStatusTool`. Retired, it can no longer be
-  claimed; vouchers already claimed still work. No tool deletes a reward.
+## 5. A company card
 
-## 5. The look of a card
-
-`cardColorsUpdateTool`, `cardPhotoUpdateTool`, `cardLayoutUpdateTool` (title and
-lines of the front), `cardStampsUpdateTool` (the drawing of the stamps),
-`cardBackUpdateTool` (the back, line by line: the list replaces the former one).
-Cards already held update without a notification. The logo, the colors and
-the fonts of the whole venue are in `references/venue.md`.
-
-## 6. Leagues, badges and the monthly top 10
-
-- `leaguesListTool`, then `leaguesUpdateTool` (names and thresholds) and
-  `leagueImageUpdateTool`. Lowering a threshold moves up at once those who
-  reach it; raising one never moves anyone down.
-- `eventBadgesListTool`, `eventBadgeCreateTool`, `eventBadgeRenameTool`. A badge is
-  won by visiting on the day of an event that carries it.
-  `eventBadgeRetireTool` is for good.
-- `leaderboardGetTool` gives the top 10 and the page to show on a screen;
-  `leaderboardPrizesUpdateTool` sets its prizes.
-- `counterScreenUpdateTool` turns on or off the QR code customers scan to count
-  their own visit; `counterScreenVisitsTool` lists those visits.
+Its invitation link is in `programGetTool`: for that company only. `renew_invitation` makes the old one stop for good.
+`dashboardGetTool` with view `company_meals` gives the total for the company. Never tell it what one employee eats.

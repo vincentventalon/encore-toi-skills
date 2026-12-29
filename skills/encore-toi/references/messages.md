@@ -1,94 +1,52 @@
-# Deals, promotions and what customers receive
+# Deals, promotions, messages
 
-**A message reaches real people and cannot be taken back.** Always the same
-three steps, never skipped, even when the user is in a hurry:
+## 1. Before anything reaches customers
 
-1. Call the Preview tool. It shows the text as it arrives, how many people
-   get it, who does not and why, and what blocks it.
-2. Show the user the text and the number of people, and wait for an explicit
-   yes on both.
-3. Call the Send tool with that number as `recipients`. If the number has
-   changed since, nothing is sent: preview again.
+A message reaches real people and cannot be taken back. Never skip a step, even in a hurry:
 
-Messages, announcements and the newsletter only reach customers who agreed
-to them. Two things also reach the others, at their confirmed email: a rule
-notice, and, when `by_mail` is on, the reminders about the card itself (not in
-the phone, reward ready, balance reached, unused voucher), then with the
-standard text and not the one you show. Never propose to get around a
-refusal, a consent or the weekly limit. Write in the language of
-the customers. No alcohol, no price of a drink, no promise the user did not
-make.
+1. `messagePreviewTool`: the text as it arrives, how many people get it, what blocks it.
+2. Show the user the text and the number of people. Wait for an explicit yes on both.
+3. `messageSendTool` with the same fields, and that number as `recipients`. If the number changed, nothing is sent: preview again.
 
-## 1. Send or schedule a message
+- Never get around a refusal, a missing agreement or the weekly limit, nor change a setting to do so.
+- Write in the customers' language. No promise the user did not make.
 
-`messagePreviewTool` with `text`, `audience` and `via` (`push`: a notification on
-their phone; `mail`: an email), then `messageSendTool`, or `messageScheduleTool`
-with `at`, in the venue's time. The audiences:
+## 2. Which kind
 
-| `audience` | Who |
+| The user wants to | `kind` |
 |---|---|
-| `all`, `program` | everyone; the holders of one card (`program_id`) |
-| `week`, `active` | came within 7 days; within 30 days but not this week |
-| `slowing`, `at_risk`, `lost` | last visit 30 to 60 days ago; 60 to 90; more than 90 |
-| `never` | took the card, never came |
-| `reward_waiting`, `expiring` | a reward or a voucher waiting for 14 days; a balance, a voucher or a pass expiring within 30 days |
+| write a line to everyone, or to those who drift away | `message`, with `audience` and `via` |
+| tell customers about a published deal or a visible event | `announcement`, with `item_id` |
+| send one newsletter now | `newsletter` |
+| tell customers that a rule changes | `rule_notice` |
+| offer a voucher to a group | `voucher`, with `reward_id` and `group` |
 
-To list who is in `week` to `never`, or in `reward_waiting`: `customersListTool`
-with `state`, not `segment`, whose rules are different. The list includes people
-who did not agree to messages: only the preview gives the real number.
+- Messages, announcements and newsletters only reach customers who agreed to them. The preview gives the real number, not `customersListTool`.
+- **Later**, for a `message` only: `at`, in the venue's time. Who gets it is worked out at that time. `deleteTool` with kind `scheduled_message` removes it before it leaves.
+- **A rule notice** goes to every customer with a confirmed email, at least 30 days ahead. It changes no rule: agree on who changes it, and when.
+- **A group voucher** appears on their card without a message, and expires with their balance: perhaps soon for those who drift away. A second call gives a second voucher: after a timeout, read one of them with `customerGetTool` first. Taking it back is one customer at a time, within ten minutes.
 
-`sendsListTool` and `sendGetTool` tell how it went and how many people came;
-`sendCancelTool` removes a scheduled message before it leaves. The same message
-is not sent twice within 24 hours.
+What left and how it did, reminders included: `messagesListTool`.
 
-## 2. A deal, a promotion
+## 3. A deal, a promotion
 
-- **A deal** is asked for at the counter (a free coffee on Mondays):
-  `offerCreateTool` with `title` and `status`. `published`, customers see it on
-  their card right away; `draft`, only the team. `offersListTool` finds one,
-  `offerUpdateTool` changes it, `offerStatusTool` publishes or ends it.
-- **A promotion** makes a scan earn more for a while (double stamps on
-  Tuesdays): `promotionCreateTool` with the first and last day, `mode` and
-  `amount`, `weekdays` and hours if any. `promotionsListTool` finds one,
-  `promotionUpdateTool` changes it, or ends it sooner with `ends_on`; `promotionDeleteTool` stops it at once.
+- **A deal** is asked for at the counter, such as a free coffee on Mondays: `offerSaveTool`. `draft` is for the team only, `published` shows on the cards right away.
+- **A promotion** makes a scan earn more, such as double stamps on Tuesdays: `promotionSaveTool`.
 
-Neither notifies anyone. To tell customers about a published deal or a
-visible event: `announcementPreviewTool`, then `announcementSendTool`.
+Neither notifies anyone. Announcing it is a separate step, with its own yes.
 
-## 3. The automatic reminders
+## 4. The reminders
 
-`remindersListTool` lists them (what triggers each one, on or off, how many
-left, how many customers came back). `reminderGetTool` gives one with its
-messages, its possible timings and words in brackets. To set one up:
+1. `remindersListTool`, with `reminder_id` for its text, its timings and how many people it can reach.
+2. `reminderUpdateTool`: put it on the list with `on_list`, set its text and its timing. A new one stays off. One already on leaves by itself with the new text: get the yes of step 3 first.
+3. Show the text, when it leaves and how many people it can reach. Wait for an explicit yes.
+4. `autoSendSwitchTool` with `enabled` true.
 
-1. `reminderAddTool`: on the list, turned off.
-2. `reminderUpdateTool`: its text, its timing. It never turns it on.
-3. Show the text, when it leaves and how many people it can reach. After an
-   explicit yes, `reminderSwitchTool` with `enabled: true`: from then on it
-   writes to customers by itself.
+`by_mail` is on from the start. With it, reminders about the card itself (reward ready, unused voucher…) also reach customers who did not agree to offers, at their confirmed email. Those get the standard text, not the venue's: say so.
 
-`enabled: false` pauses it; `reminderRemoveTool` takes it off the list.
-`reminderMessagesListTool` says what really left, or why someone did not get it.
+## 5. The newsletter
 
-## 4. The newsletter
-
-It writes itself from the events and the deals. `newsletterGetTool` gives its
-settings, `newsletterUpdateTool` changes the rhythm, the day, the hour and the
-word of the owner. `newsletterPreviewTool` shows the next issue: always before
-`newsletterSwitchTool` (it then leaves by itself) or `newsletterSendTool` (one
-issue now).
-
-## 5. Tell customers a rule changes
-
-The terms of the card promise 30 days' notice when a rule changes to the
-customers' disadvantage. `ruleNoticePreviewTool` with `topic`, `body` and
-`effective_on`, then `ruleNoticeSendTool`. It changes no rule by itself: agree
-with the user on who changes it, and when.
-
-## 6. The settings
-
-`sendRulesGetTool` gives the weekly limit, the hours, and what blocks a message
-right now; `sendRulesUpdateTool` changes them only when the user asks for it,
-not to get around a block. `mailSettingsUpdateTool` sets the sender name, the
-reply address and the word of the welcome email (`welcomeMailPreviewTool`
-shows it). `recapMailPreviewTool` sums up last month for the managers.
+It writes itself from the events and the deals.
+1. `settingsUpdateTool`: rhythm, day, hour, a word from the owner for the next issue. If it is already on, that issue leaves with it: show the preview first.
+2. `messagePreviewTool` with kind `newsletter`: show the text and the number of people.
+3. After the yes, `autoSendSwitchTool` for every issue, or `messageSendTool` for this one.
