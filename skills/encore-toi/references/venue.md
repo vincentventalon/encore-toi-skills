@@ -4,8 +4,8 @@ Pages and cards change for everyone right away: show the old and the new value f
 
 ## 1. Name, contact, addresses
 
-- `settingsGetTool`, then `settingsUpdateTool`.
-- `venueSaveTool` for the addresses. Several match on the map: ask which one.
+- `settingsGetTool`, then `settingsUpdateTool` for the name and the contact email.
+- `venueSaveTool` for the address, the phone, the opening hours and the Google page of each venue. Several match on the map: ask which one.
 - The emails of the card (sender, reply address, welcome word): `mailSettingsUpdateTool`. `messagePreviewTool` with `automatic` shows the welcome email or the monthly recap.
 
 ## 2. Colors, logo, photo

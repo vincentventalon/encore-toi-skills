@@ -19,8 +19,9 @@ son passage »). Elle lit le chapitre qui correspond à ta demande, pas plus.
 | Les avis | te dit ce que tes clients écrivent, suit la satisfaction mois par mois, marque un avis comme traité, règle l'enquête. |
 | Le lieu | règle le nom, le contact, les couleurs, le logo, les adresses, les formulaires, les flyers, l'équipe, les caisses et les webhooks. |
 
-Rien n'est écrit ni envoyé sans ton « oui » sur ce qui va changer. Pour un message à tes clients, tu
-vois d'abord le texte et le nombre de personnes.
+La skill te demande ton « oui » avant chaque changement. Pour un message à tes clients, tu vois d'abord
+le texte et le nombre de personnes. Le serveur, lui, ne peut pas vérifier ce « oui » : garde la demande de
+permission de Claude pour les outils qui écrivent.
 
 ## Installer
 
@@ -90,7 +91,7 @@ jusqu'à ce que tu les éteignes aussi.
 Le plugin déclare le serveur MCP d'Encore toi ! (`https://api.encoretoi.fr/mcp`). Ses 91 outils
 agissent sur ton vrai établissement et sur les vraies cartes de tes clients, avec les droits que
 l'écran d'accord t'affiche. Chacun fait une seule chose : créer un événement, le changer, l'effacer.
-Ceux qui effacent disent d'abord ce qui serait perdu, et attendent ton oui. En clair :
+En clair :
 
 **Lire** (ne change rien) : tes ensembles, tes chiffres et tes analyses, tes clients, leur fiche, leur
 solde, leur historique et leurs bons, tes cartes, tes cadeaux, tes offres, tes événements, tes avis,
@@ -114,7 +115,8 @@ des avis.
 **Envoyer à tes clients** : un message, une annonce, un numéro de la newsletter, un avis de changement
 de règle, et les relances que tu allumes. Un premier outil montre le texte et le nombre de personnes, un
 second envoie, seulement avec ce nombre. Une relance ou la newsletter, une fois allumée, part ensuite
-toute seule. **Ce qui est parti ne se reprend pas.** Messages, annonces et
+toute seule. **Ce qui est parti ne se reprend pas.** Un mail à une seule personne part tout de suite, sans
+aperçu : le lien d'une carte perdue, la carte créée avec un mail. Messages, annonces et
 newsletter ne vont qu'aux clients qui l'ont accepté ; un avis de changement de règle et les relances sur
 la carte elle-même peuvent aller à tous les mails confirmés.
 
@@ -126,11 +128,12 @@ l'adresse que tu donnes ; couper une application ou une clé d'API.
 nommer un patron, payer, changer d'offre, importer ou exporter le fichier de tes clients. L'agent te
 donne la page de ton espace où tu le fais toi-même.
 
-**Ce qui s'efface** : le premier appel n'efface rien et dit ce qui serait perdu, le second efface après ton
-accord.
+**Ce qui s'efface** : sans confirmation, l'outil dit seulement ce qui serait perdu ; avec, il efface. Fusionner
+deux fiches se fait en une fois.
 
-**Ce qui attend ton « oui »** : toute écriture. Le serveur demande à l'agent de montrer ce qui va
-changer (qui, quoi, combien) et d'attendre ton accord avant d'appeler un outil qui écrit.
+**Ton « oui »** : le serveur demande à l'agent de montrer ce qui va changer (qui, quoi, combien) et d'attendre
+ton accord avant d'écrire, mais il ne peut pas le vérifier. Il bloque deux choses : un envoi à un groupe sans
+le nombre de personnes de l'aperçu, et un effacement sans confirmation. Le reste se fait au premier appel.
 Le détail de chaque outil : [la référence](https://encoretoi.fr/docs/mcp/tools?utm_source=github&utm_medium=readme&utm_campaign=encore-toi-skills).
 
 Fait par [Vincent Ventalon](https://vincentventalon.com). MIT.

@@ -23,5 +23,5 @@ Rated 3 or less, an email leaves at once to the owner. It may also add to the cu
 
 ## 4. The survey
 
-`reviewSettingsUpdateTool`. The Google page is offered to everyone, whatever the rating.
+`reviewSettingsUpdateTool`. The Google page of each venue (`venueSaveTool`, `google_url`) is offered to everyone, whatever the rating.
 The message that asks for a review is the `review` reminder: `references/messages.md`.
